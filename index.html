@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Bisma Mir Electronic</title>
+<style>
+:root{--ink:#101827;--muted:#687386;--blue:#2457e6;--pale:#f3f6fb;--line:#e5eaf2;--green:#138a57}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#f6f8fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#101827,#1c3260);color:white;padding:22px 16px 26px}
+.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(20px,4vw,29px);font-weight:850;letter-spacing:.3px}.brand span{color:#8eb0ff}
+.tag{color:#c7d4ee;font-size:12px;margin-top:3px}.cart{border:1px solid #526487;background:#ffffff14;color:#fff;padding:10px 14px;border-radius:13px;font-weight:700}
+.hero{padding:28px 0 8px;max-width:650px}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.08;margin:0 0 10px}.hero p{color:#d4def0;margin:0}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead small{color:var(--muted)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.tools input{flex:1;min-width:180px}
+input,textarea,button{font:inherit}input,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus{border-color:#7395f5;box-shadow:0 0 0 3px #2457e61a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px #18284b08;display:flex;flex-direction:column}
+.photo{height:180px;background:#eef2f8;display:grid;place-items:center;color:#9aa6b8;font-size:13px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:14px;display:flex;flex-direction:column;flex:1}.pname{font-weight:750;font-size:16px}.desc{font-size:12px;color:var(--muted);margin:5px 0 10px;min-height:16px}.price{font-size:20px;font-weight:850;margin:0 0 12px}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#eaf0ff;color:#214cc5}.btn.dark{background:var(--ink)}.btn.full{width:100%}.empty{background:white;border:1px dashed #cbd4e2;border-radius:15px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:22px 0;box-shadow:0 5px 20px #18284b08}.panel h2,.panel h3{margin:0 0 13px}.admin{background:#f0f4ff;border:1px solid #dce5ff;border-radius:14px;padding:15px;margin:25px 0}.admin summary{font-weight:800;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.formgrid .wide{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);line-height:1.5}.modal{position:fixed;inset:0;background:#0b1425a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{background:#fff;width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0004}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eef2f8;border-radius:50%;width:36px;height:36px;font-size:20px}.step{display:flex;gap:8px;align-items:center;margin:12px 0 17px;color:var(--muted);font-size:12px}.pill{background:#eaf0ff;color:#214cc5;border-radius:20px;padding:5px 9px;font-weight:700}.paybox{background:#f2f6ff;border:1px solid #dce6ff;padding:13px;border-radius:13px;margin:14px 0}.paybox strong{font-size:18px}.notice{font-size:12px;color:#805b10;background:#fff8e7;padding:11px;border-radius:10px;line-height:1.5}.success{display:none;background:#eaf8f1;color:#126a45;padding:12px;border-radius:12px;margin-top:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px 35px}
+@media(max-width:560px){.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.photo{height:160px}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">BISMA MIR <span>ELECTRONIC</span></div><div class="tag">Your trusted online electronics store</div></div><button class="cart" onclick="openCart()">🛒 Cart <b id="cartCount">0</b></button></div>
+ <div class="hero"><h1>Upgrade your everyday tech.</h1><p>Explore electronics and gadgets. Choose a product, place your order and pay securely through your UPI app.</p></div>
+</div></header>
+<main>
+ <div class="sectionhead"><div><h2>Shop products</h2><small>Choose a product to see its price and buy.</small></div></div>
+ <div class="tools"><input id="search" placeholder="Search products..." oninput="renderProducts()"></div>
+ <div class="grid" id="products"></div>
+
+ <details class="admin">
+  <summary>⚙️ Store manager — add / edit products</summary>
+  <p class="hint">Add product name, price and photo from your phone. Products are saved in this browser on this device. To publish changes for all customers, update the website file and upload it again.</p>
+  <form id="productForm" onsubmit="saveProduct(event)">
+   <div class="formgrid">
+    <input id="pname" placeholder="Product name" required>
+    <input id="pprice" type="number" min="1" step="0.01" placeholder="Price (₹)" required>
+    <input id="pdesc" class="wide" placeholder="Short description (optional)">
+    <input id="pimage" class="wide" type="file" accept="image/*">
+    <button class="btn wide" type="submit">Save product</button>
+   </div>
+   <input type="hidden" id="editId">
+  </form>
+  <div id="manageList" class="hint" style="margin-top:12px"></div>
+ </details>
+ <div class="footer">Bisma Mir Electronic · Online orders · Cash on Delivery is not available</div>
+</main>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="sheet">
+ <div class="sheethead"><h2>Your cart</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems"></div><div class="sectionhead"><b>Total</b><b id="cartTotal">₹0</b></div>
+ <button class="btn full" onclick="checkout()">Continue to checkout</button>
+ </div></div>
+
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()"><div class="sheet">
+ <div class="sheethead"><h2>Delivery details</h2><button class="close" onclick="closeCheckout()">×</button></div>
+ <div class="step"><span class="pill">1. Details</span> <span>→</span><span class="pill">2. UPI payment</span></div>
+ <div id="checkoutSummary" class="hint"></div>
+ <form id="orderForm" onsubmit="showPayment(event)">
+  <div class="formgrid">
+   <input id="cname" placeholder="Full name" required>
+   <input id="cphone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit contact number" required>
+   <textarea id="caddress" class="wide" rows="2" placeholder="Full delivery address (house, street, area)" required></textarea>
+   <input id="cpincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code" required>
+   <button class="btn full wide" type="submit">Continue to payment</button>
+  </div>
+ </form>
+ <div id="paymentStep" style="display:none">
+  <div class="paybox"><div class="hint">Amount to pay</div><strong id="payAmount">₹0</strong><div class="hint" style="margin-top:7px">UPI ID: <b>mir786686.rzp@rxairtel</b></div></div>
+  <a id="upiLink" class="btn full" style="display:block;text-align:center;text-decoration:none" href="#">Pay with UPI app</a>
+  <p class="notice">After paying, return here and enter your UPI transaction reference / UTR number. This demo website cannot automatically verify payments. Confirm the payment in your UPI app before submitting.</p>
+  <input id="utr" placeholder="UPI transaction reference / UTR number">
+  <button class="btn full" style="margin-top:10px" onclick="finishOrder()">I have paid — submit order</button>
+  <div id="orderSuccess" class="success"></div>
+ </div>
+ <p class="hint">🔒 Prepaid orders only. <b>Cash on Delivery is not available.</b></p>
+ </div></div>
+
+<script>
+const UPI_ID='mir786686.rzp@rxairtel';
+let products=JSON.parse(localStorage.getItem('bme_products')||'null')||[
+ {id:'demo1',name:'Wireless Earbuds',price:799,desc:'Add your own product photo and details.',image:''},
+ {id:'demo2',name:'Fast Charging Adapter',price:499,desc:'Add your own product photo and details.',image:''},
+ {id:'demo3',name:'Bluetooth Speaker',price:999,desc:'Add your own product photo and details.',image:''}
+];
+let cart={}; let orderDetails=null;
+function save(){localStorage.setItem('bme_products',JSON.stringify(products))}
+function money(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=products.filter(p=>(p.name+' '+(p.desc||'')).toLowerCase().includes(q));
+ document.getElementById('products').innerHTML=list.length?list.map(p=>`<article class="product">
+ <div class="photo">${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:'Product photo'}</div>
+ <div class="pbody"><div class="pname">${esc(p.name)}</div><div class="desc">${esc(p.desc||'')}</div><div class="price">${money(p.price)}</div><button class="btn full" onclick="buy('${p.id}')">Buy now</button><button class="btn secondary full" style="margin-top:7px" onclick="addCart('${p.id}')">Add to cart</button></div></article>`).join(''):'<div class="empty">No products found. Add products in Store Manager.</div>';
+ renderManage(); updateCartCount();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveProduct(e){
+ e.preventDefault();const id=document.getElementById('editId').value;const name=document.getElementById('pname').value.trim();const price=Number(document.getElementById('pprice').value);const desc=document.getElementById('pdesc').value.trim();const file=document.getElementById('pimage').files[0];
+ const apply=image=>{if(id){let p=products.find(x=>x.id===id);Object.assign(p,{name,price,desc});if(image!==null)p.image=image}else products.unshift({id:'p'+Date.now(),name,price,desc,image:image||''});save();e.target.reset();document.getElementById('editId').value='';renderProducts()};
+ if(file){const r=new FileReader();r.onload=()=>apply(r.result);r.readAsDataURL(file)}else apply(null);
+}
+function renderManage(){const el=document.getElementById('manageList');if(!el)return;el.innerHTML=products.map(p=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #dce5ff"><span>${esc(p.name)} — ${money(p.price)}</span><span><button type="button" class="btn secondary" onclick="editProduct('${p.id}')">Edit</button> <button type="button" class="btn dark" onclick="deleteProduct('${p.id}')">Delete</button></span></div>`).join('')}
+function editProduct(id){const p=products.find(x=>x.id===id);document.getElementById('pname').value=p.name;document.getElementById('pprice').value=p.price;document.getElementById('pdesc').value=p.desc||'';document.getElementById('editId').value=id;document.querySelector('.admin').open=true;document.getElementById('pname').focus()}
+function deleteProduct(id){if(confirm('Delete this product?')){products=products.filter(p=>p.id!==id);delete cart[id];save();renderProducts()}}
+function addCart(id){cart[id]=(cart[id]||0)+1;updateCartCount();openCart()}
+function updateCartCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return Object.entries(cart).reduce((s,[id,n])=>s+(products.find(p=>p.id===id)?.price||0)*n,0)}
+function cartRows(){return Object.entries(cart).filter(([id,n])=>n>0&&products.some(p=>p.id===id))}
+function openCart(){document.getElementById('cartModal').classList.add('show');document.getElementById('cartItems').innerHTML=cartRows().length?cartRows().map(([id,n])=>{let p=products.find(x=>x.id===id);return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.name)}</b><div class="hint">${money(p.price)} each</div></div><div><button class="btn secondary" onclick="changeQty('${id}',-1)">−</button> ${n} <button class="btn secondary" onclick="changeQty('${id}',1)">+</button></div></div>`}).join(''):'<div class="empty">Your cart is empty.</div>';document.getElementById('cartTotal').textContent=money(total())}
+function changeQty(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];openCart();updateCartCount()}
+function closeCart(){document.getElementById('cartModal').classList.remove('show')}
+function buy(id){cart={[id]:1};updateCartCount();checkout()}
+function checkout(){if(!cartRows().length){alert('Please add a product first.');return}closeCart();document.getElementById('checkoutModal').classList.add('show');document.getElementById('paymentStep').style.display='none';document.getElementById('orderForm').style.display='block';document.getElementById('orderSuccess').style.display='none';document.getElementById('checkoutSummary').textContent=cartRows().map(([id,n])=>products.find(p=>p.id===id).name+' × '+n).join(' · ')+' — Total '+money(total())}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('show')}
+function showPayment(e){e.preventDefault();orderDetails={name:cname.value,phone:cphone.value,address:caddress.value,pincode:cpincode.value,items:cartRows().map(([id,n])=>({name:products.find(p=>p.id===id).name,qty:n,price:products.find(p=>p.id===id).price})),amount:total()};document.getElementById('orderForm').style.display='none';document.getElementById('paymentStep').style.display='block';document.getElementById('payAmount').textContent=money(orderDetails.amount);document.getElementById('upiLink').href='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent('Bisma Mir Electronic')+'&am='+orderDetails.amount.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('Bisma Mir Electronic order')}
+function finishOrder(){if(!orderDetails)return;const utr=document.getElementById('utr').value.trim();if(!utr){alert('Please enter the UPI transaction reference / UTR.');return}const lines=['NEW ORDER - BISMA MIR ELECTRONIC','Name: '+orderDetails.name,'Phone: '+orderDetails.phone,'Address: '+orderDetails.address,'PIN: '+orderDetails.pincode,'Items: '+orderDetails.items.map(x=>x.name+' x '+x.qty+' ('+money(x.price)+')').join(', '),'Total: '+money(orderDetails.amount),'UPI UTR: '+utr,'Payment status: Customer-entered reference; verify in bank/UPI account.'];const msg=lines.join('\n');document.getElementById('orderSuccess').style.display='block';document.getElementById('orderSuccess').innerHTML='<b>Order details prepared.</b><br>Copy the order details below and send them to the store owner. The order is not sent to a server by this demo.';const copy=document.createElement('textarea');copy.value=msg;document.getElementById('orderSuccess').appendChild(copy);const b=document.createElement('button');b.className='btn full';b.textContent='Copy order details';b.onclick=()=>{navigator.clipboard?.writeText(msg).then(()=>alert('Order details copied.'))||alert(msg)};document.getElementById('orderSuccess').appendChild(b);cart={};updateCartCount()}
+renderProducts();
+</script>
+</body></html>
